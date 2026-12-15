@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-15T00:00+00:00",
+ "updated": "2026-12-15T17:57+00:00",
  "small": [
+  {
+   "date": "2026-12-15",
+   "auctioneer": "SPECIALITY INDIAN FOOD PARKS EXPORTS PRIVATE LIMITED",
+   "lots": 218,
+   "arrived": 69884.2,
+   "sold": 68883.3,
+   "max": 3382.0,
+   "avg": 2574.5
+  },
+  {
+   "date": "2026-12-15",
+   "auctioneer": "CARDAMOM GROWERSFOREVER PRIVATE LIMITED",
+   "lots": 139,
+   "arrived": 23665.5,
+   "sold": 22264.5,
+   "max": 2970.0,
+   "avg": 2478.89
+  },
   {
    "date": "2026-12-02",
    "auctioneer": "South Indian Green Cardamom Company Ltd, Kochi",
@@ -75,6 +93,42 @@
   }
  ],
  "large": [
+  {
+   "date": "2026-12-10",
+   "market": "Singtam",
+   "type": "Badadana",
+   "price": 1475.0
+  },
+  {
+   "date": "2026-12-10",
+   "market": "Singtam",
+   "type": "Chotadana",
+   "price": 1375.0
+  },
+  {
+   "date": "2026-12-10",
+   "market": "Gangtok",
+   "type": "Badadana",
+   "price": 1400.0
+  },
+  {
+   "date": "2026-12-10",
+   "market": "Gangtok",
+   "type": "Chotadana",
+   "price": 1250.0
+  },
+  {
+   "date": "2026-12-10",
+   "market": "Siliguri",
+   "type": "Badadana",
+   "price": 1475.0
+  },
+  {
+   "date": "2026-12-10",
+   "market": "Siliguri",
+   "type": "Chotadana",
+   "price": 1315.0
+  },
   {
    "date": "2026-11-26",
    "market": "Singtam",
