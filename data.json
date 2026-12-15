@@ -1,0 +1,138 @@
+{
+ "updated": "2026-12-15T00:00+00:00",
+ "small": [
+  {
+   "date": "2026-12-02",
+   "auctioneer": "South Indian Green Cardamom Company Ltd, Kochi",
+   "lots": 232,
+   "arrived": 67547.7,
+   "sold": 64625.3,
+   "max": 3251,
+   "avg": 2766.34
+  },
+  {
+   "date": "2026-12-02",
+   "auctioneer": "Cardamom Planters' Association, Santhanpara",
+   "lots": 109,
+   "arrived": 23558.8,
+   "sold": 21814.1,
+   "max": 3199,
+   "avg": 2719.43
+  },
+  {
+   "date": "2026-11-21",
+   "auctioneer": "Mas Enterprises, Vandanmettu",
+   "lots": 244,
+   "arrived": 84401.2,
+   "sold": 83211.7,
+   "max": 3906,
+   "avg": 2911.56
+  },
+  {
+   "date": "2026-11-21",
+   "auctioneer": "Header Systems (India) Limited, Nedumkandam",
+   "lots": 250,
+   "arrived": 80012.9,
+   "sold": 72264.1,
+   "max": 3402,
+   "avg": 2877.07
+  },
+  {
+   "date": "2026-11-18",
+   "auctioneer": "SUGANDHAGIRI SPICES PROMOTERS&TRADERS Pvt Ltd",
+   "lots": 264,
+   "arrived": 89554.5,
+   "sold": 88445.9,
+   "max": 4056,
+   "avg": 3036.31
+  },
+  {
+   "date": "2026-11-18",
+   "auctioneer": "SOUTH INDIAN CARDAMOM ONLINE AUCTION PRIVATE LIMITED",
+   "lots": 203,
+   "arrived": 58050.2,
+   "sold": 53425.4,
+   "max": 3442,
+   "avg": 2901.64
+  },
+  {
+   "date": "2026-10-17",
+   "auctioneer": "IDUKKI MAHILA CARDAMOM PRODUCER COMPANY LIMITED",
+   "lots": 247,
+   "arrived": 67393.1,
+   "sold": 63708.4,
+   "max": 3831,
+   "avg": 3050.16
+  },
+  {
+   "date": "2026-10-17",
+   "auctioneer": "RNS SPICES",
+   "lots": 380,
+   "arrived": 117852.2,
+   "sold": 109824,
+   "max": 3734,
+   "avg": 3056.77
+  }
+ ],
+ "large": [
+  {
+   "date": "2026-11-26",
+   "market": "Singtam",
+   "type": "Badadana",
+   "price": 1450
+  },
+  {
+   "date": "2026-11-26",
+   "market": "Singtam",
+   "type": "Chotadana",
+   "price": 1337
+  },
+  {
+   "date": "2026-11-26",
+   "market": "Gangtok",
+   "type": "Badadana",
+   "price": 1450
+  },
+  {
+   "date": "2026-11-26",
+   "market": "Gangtok",
+   "type": "Chotadana",
+   "price": 1300
+  },
+  {
+   "date": "2026-11-26",
+   "market": "Siliguri",
+   "type": "Badadana",
+   "price": 1525
+  },
+  {
+   "date": "2026-11-26",
+   "market": "Siliguri",
+   "type": "Chotadana",
+   "price": 1375
+  }
+ ],
+ "grades_note": "week ending 3 Oct 2026",
+ "grades": [
+  [
+   "AGEB",
+   3881,
+   "Extra bold: the largest, greenest pods (about 8 mm and above). Premium for gifting and export."
+  ],
+  [
+   "AGB",
+   3652,
+   "Bold: about 7 mm and above. Common export grade for the Gulf."
+  ],
+  [
+   "AGS",
+   3423,
+   "Superior: standard size, good colour. Most of the domestic trade."
+  ],
+  [
+   "AGS1",
+   3192,
+   "Lower superior: smaller or paler pods, cheaper for bulk and masala use."
+  ]
+ ]
+}

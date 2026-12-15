@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardamom Price Explorer</title>
+<style>
+:root{--bg:#f7f6f1;--card:#fff;--tx:#1d2a1f;--mut:#5d6b60;--ac:#2f7d4f;--ac2:#b9873a;--bd:#e3e1d6;--hl:#eaf4ed}
+@media (prefers-color-scheme:dark){:root{--bg:#121a14;--card:#1b261e;--tx:#e8efe9;--mut:#9fb0a3;--ac:#5fc088;--ac2:#e0b062;--bd:#2c3a30;--hl:#243529;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:940px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:1.7rem;margin:.2em 0}h2{font-size:1.15rem;margin:1.7em 0 .3em}
+.sub,.sm{color:var(--mut)}.sm{font-size:.85rem;margin:.2em 0 .7em}
+.grid,.factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.kpi,.f{cursor:help;transition:transform .15s,border-color .15s}.kpi:hover,.f:hover{transform:translateY(-3px);border-color:var(--ac)}
+.big{font-size:1.7rem;font-weight:700;color:var(--ac)}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mut)}.n{text-align:right}tbody tr{cursor:help}tbody tr:hover{background:var(--hl)}
+svg{width:100%;height:auto;display:block}
+.col .cross{opacity:0}.col:hover .cross{opacity:1}.col:hover .dot{r:7}
+.bar{display:grid;grid-template-columns:80px 1fr 70px;gap:10px;align-items:center;padding:6px;border-radius:8px;cursor:help}
+.bar:hover{background:var(--hl)}.track{background:var(--bd);height:16px;border-radius:8px;overflow:hidden}
+.fill{height:100%;border-radius:8px;background:var(--ac);transition:width .8s}.fill.o{background:var(--ac2)}
+.f b{display:block}.f span{font-size:.88rem;color:var(--mut)}
+#tip{position:fixed;display:none;z-index:50;max-width:280px;background:var(--tx);color:var(--bg);padding:9px 12px;border-radius:8px;font-size:.85rem;line-height:1.45;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.up{color:#e0705a}.dn{color:#6fcf97}
+.note{border-left:4px solid var(--ac2);padding:8px 12px;background:var(--card);border-radius:6px;font-size:.9rem;margin-top:1.8em}
+</style>
+</head>
+<body>
+<main>
+<h1>🌿 Cardamom Price Explorer</h1>
+<p class="sub" id="upd">Loading…</p>
+<div class="grid" id="kpis"></div>
+<h2>Daily average auction price</h2>
+<p class="sm">Hover a day for the details. The chart grows as the site collects more days.</p>
+<div class="card"><svg id="chart" viewBox="0 0 640 250"></svg></div>
+<h2>Recent auctions</h2>
+<p class="sm">Hover a row to compare it with the others.</p>
+<div class="card wrap"><table id="auc"></table></div>
+<h2>Price by grade</h2>
+<p class="sm" id="gn"></p>
+<div class="card" id="grades"></div>
+<h2>Large cardamom</h2>
+<p class="sm" id="ln"></p>
+<div class="card" id="large"></div>
+<h2>What moves the price</h2>
+<div class="factors" id="fac"></div>
+<p class="note">Source: Spices Board India (indianspices.com). Prices are indicative only, in ₹ per kg. Averages across auctions are weighted by quantity sold.</p>
+</main>
+<div id="tip"></div>
+<script>
+const $=s=>document.querySelector(s),f=n=>Math.round(n).toLocaleString("en-IN"),
+esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"),
+dl=s=>new Date(s+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+const factors=[
+["Arrivals at auction","More lots usually push the average down.","<b>Supply on the day.</b> Heavy arrivals often soften the average; thin arrivals let buyers compete and lift it."],
+["Quality mix","Bold, bright-green lots raise the average.","<b>Same market, different average.</b> A day heavy with bold lots shows a higher average even if nothing else changed."],
+["Crop and weather","Rain and drought set supply.","<b>Seasonal.</b> Dry spells in Idukki and Theni cut yield months later; good rain eases prices."],
+["Export demand","Gulf orders and festivals tighten stock.","<b>Demand side.</b> Orders from the UAE and Saudi Arabia lift demand for bold grades."],
+["Guatemala crop","The big rival supplier.","<b>Global anchor.</b> A large Guatemalan crop pressures Indian export prices."],
+["Stockists and traders","Holding back or heavy buying moves rates.","<b>Speculation.</b> Traders can move prices several percent in a day."]];
+$("#fac").innerHTML=factors.map(x=>`<div class="card f" data-tip="${esc(x[2])}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(D=>{
+ const by={};D.small.forEach(r=>(by[r.date]=by[r.date]||[]).push(r));
+ const days=Object.keys(by).sort().map(k=>{const a=by[k],s=a.reduce((x,r)=>x+r.sold,0);
+  return{date:k,n:a.length,sold:s,max:Math.max(...a.map(r=>r.max)),avg:a.reduce((x,r)=>x+r.avg*r.sold,0)/s}});
+ const L=days[days.length-1],P=days[days.length-2],ch=P?(L.avg/P.avg-1)*100:0;
+ $("#upd").textContent="Latest auction day: "+dl(L.date)+" · site data refreshed "+new Date(D.updated).toLocaleString("en-IN")+" · ₹ per kg · hover or tap anything";
+ const kpi=(l,v,s,t)=>`<div class="card kpi" data-tip="${esc(t)}"><div class="sm">${l}</div><div class="big">${v}</div><div class="sm">${s}</div></div>`;
+ $("#kpis").innerHTML=
+  kpi("Average, "+dl(L.date),"₹"+f(L.avg),P?(ch>=0?"▲ ":"▼ ")+Math.abs(ch).toFixed(1)+"% vs "+dl(P.date):"","Weighted average across "+L.n+" auction(s) on this day.")+
+  kpi("Highest lot","₹"+f(L.max),dl(L.date),"The best single lot sold on "+dl(L.date)+".")+
+  kpi("Quantity sold",f(L.sold)+" kg",L.n+" auction(s)","Total cardamom sold across all auctions on "+dl(L.date)+".");
+ const pts=days.slice(-30),vals=pts.map(p=>p.avg),lo=Math.min(...vals)-80,hi=Math.max(...vals)+80,
+ X=i=>pts.length>1?70+i*(540/(pts.length-1)):340,Y=v=>20+(hi-v)/(hi-lo)*170;
+ let s=`<g stroke="var(--bd)">${[0,.5,1].map(t=>`<line x1="60" x2="620" y1="${Y(lo+80+t*(hi-lo-160))}" y2="${Y(lo+80+t*(hi-lo-160))}"/>`).join("")}</g>
+ <g fill="var(--mut)" font-size="11" text-anchor="end">${[0,.5,1].map(t=>{const v=lo+80+t*(hi-lo-160);return`<text x="54" y="${Y(v)+4}">${f(v)}</text>`}).join("")}</g>
+ <polyline fill="none" stroke="var(--ac)" stroke-width="3" points="${pts.map((p,i)=>X(i)+","+Y(p.avg)).join(" ")}"/>`;
+ pts.forEach((p,i)=>{const q=pts[i-1],d=q?(p.avg/q.avg-1)*100:null,
+  t=`<b>${dl(p.date)}</b><br>Average: ₹${f(p.avg)}<br>Highest lot: ₹${f(p.max)}<br>Sold: ${f(p.sold)} kg in ${p.n} auction(s)`+(q?`<br><span class="${d>=0?"up":"dn"}">${d>=0?"▲":"▼"} ${Math.abs(d).toFixed(1)}% vs ${dl(q.date)}</span>`:"");
+  const w=Math.max(20,540/Math.max(1,pts.length-1));
+  s+=`<g class="col" data-tip="${esc(t)}"><rect x="${X(i)-w/2}" y="10" width="${w}" height="205" fill="transparent"/>
+  <line class="cross" x1="${X(i)}" x2="${X(i)}" y1="15" y2="200" stroke="var(--mut)" stroke-dasharray="3 3"/>
+  <circle class="dot" cx="${X(i)}" cy="${Y(p.avg)}" r="4.5" fill="var(--ac)"/>
+  ${(i%Math.ceil(pts.length/8)==0||i==pts.length-1)?`<text x="${X(i)}" y="226" text-anchor="middle" font-size="11" fill="var(--mut)">${dl(p.date)}</text>`:""}</g>`});
+ $("#chart").innerHTML=s;
+
+ const rows=D.small.slice(0,12),mean=rows.reduce((x,a)=>x+a.avg,0)/rows.length,best=Math.max(...rows.map(a=>a.avg));
+ $("#auc").innerHTML="<thead><tr><th>Date</th><th>Auctioneer</th><th class=n>Sold kg</th><th class=n>Max</th><th class=n>Avg</th></tr></thead><tbody>"+
+  rows.map(a=>{const d=a.avg-mean,t=`<b>${esc(a.auctioneer)}</b><br>Top lot is ₹${f(a.max-a.avg)} above this auction's average.<br>${d>=0?"₹"+f(d)+" above":"₹"+f(-d)+" below"} the average of the rows shown.<br>${a.avg===best?"Best average in this list.":"₹"+f(best-a.avg)+" below the best."}`;
+  return`<tr data-tip="${t}"><td>${dl(a.date)}</td><td>${esc(a.auctioneer)}</td><td class=n>${f(a.sold)}</td><td class=n>${f(a.max)}</td><td class=n>${f(a.avg)}</td></tr>`}).join("")+"</tbody>";
+
+ $("#gn").textContent="Latest grade breakdown available: "+(D.grades_note||"");
+ $("#grades").innerHTML=D.grades.map((g,i)=>{const nx=D.grades[i+1],t=`<b>${g[0]}</b> · ₹${f(g[1])}/kg<br>${g[2]}`+(nx?`<br>₹${f(g[1]-nx[1])} more than ${nx[0]}.`:"");
+  return`<div class="bar" data-tip="${esc(t)}"><b>${g[0]}</b><div class="track"><div class="fill" data-w="${(g[1]-2800)/12}%" style="width:0"></div></div><span class="n">₹${f(g[1])}</span></div>`}).join("");
+ const ld=D.large.length?D.large[0].date:"",lg=D.large.filter(r=>r.date===ld),mk=[...new Set(lg.map(r=>r.market))],
+ g=(m,t)=>(lg.find(r=>r.market===m&&r.type===t)||{}).price||0;
+ $("#ln").textContent="Sikkim and Bengal markets, "+(ld?dl(ld):"");
+ $("#large").innerHTML=mk.map(m=>{const a=g(m,"Badadana"),b=g(m,"Chotadana"),t=`<b>${m}</b><br>Badadana (big): ₹${f(a)}<br>Chotadana (small): ₹${f(b)}<br>Big pods fetch ₹${f(a-b)} more.`;
+  return`<div class="bar" data-tip="${esc(t)}"><b>${m}</b><div class="track"><div class="fill o" data-w="${a/17}%" style="width:0"></div></div><span class="n">₹${f(a)}</span></div>`}).join("");
+ setTimeout(()=>document.querySelectorAll(".fill").forEach(e=>e.style.width=e.dataset.w),150);
+}).catch(()=>{$("#upd").textContent="Could not load data.json. Open this through your GitHub Pages link, not by double-clicking the file."});
+
+const tip=$("#tip");
+function show(e){const t=e.target.closest("[data-tip]");if(!t){tip.style.display="none";return}
+ tip.innerHTML=t.dataset.tip;tip.style.display="block";const r=tip.getBoundingClientRect();
+ let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=innerWidth-r.width-8;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;
+ tip.style.left=Math.max(8,x)+"px";tip.style.top=Math.max(8,y)+"px"}
+document.addEventListener("mousemove",show);document.addEventListener("click",show);
+</script>
+</body>
+</html>
