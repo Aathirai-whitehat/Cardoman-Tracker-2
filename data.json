@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-15T17:57+00:00",
+ "updated": "2026-12-16T21:18+00:00",
  "small": [
+  {
+   "date": "2026-12-16",
+   "auctioneer": "SOUTH INDIAN CARDAMOM ONLINE AUCTION PRIVATE LIMITED",
+   "lots": 179,
+   "arrived": 43796.3,
+   "sold": 43140.1,
+   "max": 2928.0,
+   "avg": 2548.3
+  },
+  {
+   "date": "2026-12-16",
+   "auctioneer": "SUGANDHAGIRI SPICES PROMOTERS&TRADERS Pvt Ltd",
+   "lots": 185,
+   "arrived": 62244.9,
+   "sold": 62244.9,
+   "max": 3470.0,
+   "avg": 2546.57
+  },
   {
    "date": "2026-12-15",
    "auctioneer": "SPECIALITY INDIAN FOOD PARKS EXPORTS PRIVATE LIMITED",
