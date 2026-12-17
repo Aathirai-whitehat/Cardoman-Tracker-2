@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-16T21:18+00:00",
+ "updated": "2026-12-17T17:59+00:00",
  "small": [
+  {
+   "date": "2026-12-17",
+   "auctioneer": "CLIMATE NATURAL SPICES PRIVATE LIMITED",
+   "lots": 119,
+   "arrived": 24899.4,
+   "sold": 24899.4,
+   "max": 3153.0,
+   "avg": 2662.43
+  },
+  {
+   "date": "2026-12-17",
+   "auctioneer": "THE CARDAMOM PLANTERS MARKETING CO-OPERATIVE SOCIETY LIMITED",
+   "lots": 270,
+   "arrived": 90207.7,
+   "sold": 85914.5,
+   "max": 3149.0,
+   "avg": 2604.06
+  },
   {
    "date": "2026-12-16",
    "auctioneer": "SOUTH INDIAN CARDAMOM ONLINE AUCTION PRIVATE LIMITED",
@@ -111,6 +129,42 @@
   }
  ],
  "large": [
+  {
+   "date": "2026-12-17",
+   "market": "Singtam",
+   "type": "Badadana",
+   "price": 1425.0
+  },
+  {
+   "date": "2026-12-17",
+   "market": "Singtam",
+   "type": "Chotadana",
+   "price": 1300.0
+  },
+  {
+   "date": "2026-12-17",
+   "market": "Gangtok",
+   "type": "Badadana",
+   "price": 1400.0
+  },
+  {
+   "date": "2026-12-17",
+   "market": "Gangtok",
+   "type": "Chotadana",
+   "price": 1250.0
+  },
+  {
+   "date": "2026-12-17",
+   "market": "Siliguri",
+   "type": "Badadana",
+   "price": 1500.0
+  },
+  {
+   "date": "2026-12-17",
+   "market": "Siliguri",
+   "type": "Chotadana",
+   "price": 1350.0
+  },
   {
    "date": "2026-12-10",
    "market": "Singtam",
