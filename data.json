@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-23T19:13+00:00",
+ "updated": "2026-12-24T19:03+00:00",
  "small": [
+  {
+   "date": "2026-12-24",
+   "auctioneer": "Cardamom Planters' Association, Santhanpara",
+   "lots": 96,
+   "arrived": 19056.1,
+   "sold": 18340.7,
+   "max": 3073.0,
+   "avg": 2640.19
+  },
+  {
+   "date": "2026-12-24",
+   "auctioneer": "South Indian Green Cardamom Company Ltd, Kochi",
+   "lots": 168,
+   "arrived": 44660.5,
+   "sold": 44660.5,
+   "max": 3194.0,
+   "avg": 2702.71
+  },
   {
    "date": "2026-12-23",
    "auctioneer": "Header Systems (India) Limited, Nedumkandam",
