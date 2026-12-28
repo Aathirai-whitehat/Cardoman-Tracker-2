@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-27T18:11+00:00",
+ "updated": "2026-12-28T22:50+00:00",
  "small": [
+  {
+   "date": "2026-12-28",
+   "auctioneer": "RNS SPICES",
+   "lots": 158,
+   "arrived": 45904.2,
+   "sold": 45518.8,
+   "max": 3300.0,
+   "avg": 2943.55
+  },
+  {
+   "date": "2026-12-28",
+   "auctioneer": "IDUKKI MAHILA CARDAMOM PRODUCER COMPANY LIMITED",
+   "lots": 205,
+   "arrived": 50018.0,
+   "sold": 49906.4,
+   "max": 3612.0,
+   "avg": 2951.0
+  },
   {
    "date": "2026-12-26",
    "auctioneer": "Green House Cardamom Mktg.India Pvt. Ltd",
