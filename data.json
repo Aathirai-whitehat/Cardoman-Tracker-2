@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-28T22:50+00:00",
+ "updated": "2026-12-29T20:16+00:00",
  "small": [
+  {
+   "date": "2026-12-29",
+   "auctioneer": "CARDAMOM GROWERSFOREVER PRIVATE LIMITED",
+   "lots": 113,
+   "arrived": 20040.6,
+   "sold": 19086.5,
+   "max": 3377.0,
+   "avg": 2870.34
+  },
+  {
+   "date": "2026-12-29",
+   "auctioneer": "SPECIALITY INDIAN FOOD PARKS EXPORTS PRIVATE LIMITED",
+   "lots": 175,
+   "arrived": 55285.6,
+   "sold": 55285.6,
+   "max": 3732.0,
+   "avg": 2947.14
+  },
   {
    "date": "2026-12-28",
    "auctioneer": "RNS SPICES",
