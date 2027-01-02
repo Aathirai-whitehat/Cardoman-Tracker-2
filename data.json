@@ -1,6 +1,24 @@
 {
- "updated": "2027-01-01T20:13+00:00",
+ "updated": "2027-01-02T18:38+00:00",
  "small": [
+  {
+   "date": "2027-01-02",
+   "auctioneer": "Mas Enterprises, Vandanmettu",
+   "lots": 282,
+   "arrived": 96440.0,
+   "sold": 94645.7,
+   "max": 3509.0,
+   "avg": 2763.46
+  },
+  {
+   "date": "2027-01-02",
+   "auctioneer": "Header Systems (India) Limited, Nedumkandam",
+   "lots": 274,
+   "arrived": 85144.8,
+   "sold": 69964.2,
+   "max": 3746.0,
+   "avg": 2717.46
+  },
   {
    "date": "2027-01-01",
    "auctioneer": "Spice More Trading Company, Kumily",
